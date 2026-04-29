@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>REFORGE — O Profissional Certo. Na Primeira Tentativa.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary-container": "#ff5f05",
+        "secondary-container": "#6305ef",
+        "primary": "#ffb599",
+        "secondary": "#cfbdff",
+        "tertiary": "#00dbe9",
+        "background": "#131314",
+        "surface": "#131314",
+        "surface-container": "#201f20",
+        "surface-container-low": "#1c1b1c",
+        "surface-container-lowest": "#0e0e0f",
+        "surface-container-high": "#2a2a2b",
+        "surface-container-highest": "#353436",
+        "surface-variant": "#353436",
+        "on-background": "#e5e2e3",
+        "on-surface": "#e5e2e3",
+        "on-surface-variant": "#e4bfb1",
+        "on-primary-container": "#531900",
+        "outline": "#aa897d",
+        "outline-variant": "#5b4137"
+      },
+      borderRadius: {
+        "DEFAULT": "0.125rem",
+        "lg": "0.25rem",
+        "xl": "0.5rem",
+        "full": "0.75rem"
+      },
+      spacing: {
+        "stack-sm": "12px",
+        "stack-md": "24px",
+        "stack-lg": "64px",
+        "gutter": "24px",
+        "margin": "32px",
+        "container-max": "1440px"
+      },
+      fontFamily: {
+        "headline-lg": ["Lexend"],
+        "body-md": ["Lexend"],
+        "headline-md": ["Lexend"],
+        "display-xl": ["Lexend"],
+        "label-bold": ["Lexend"],
+        "body-lg": ["Lexend"]
+      },
+      fontSize: {
+        "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+        "headline-md": ["32px", {"lineHeight": "36px", "fontWeight": "700"}],
+        "display-xl": ["96px", {"lineHeight": "90px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+      }
+    },
+  },
+}
+</script>
+<style>
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    vertical-align: middle;
+}
+.kinetic-fire-gradient {
+    background: linear-gradient(135deg, #6305ef 0%, #ff5f05 100%);
+}
+.kinetic-fire {
+    background: linear-gradient(135deg, #ff5f05 0%, #a73b00 100%);
+}
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.glow-hover-orange {
+    transition: all 0.4s ease;
+}
+.glow-hover-orange:hover {
+    box-shadow: 0 0 30px rgba(255, 95, 5, 0.3);
+    border-color: #ff5f05;
+}
+.text-stroke {
+    -webkit-text-stroke: 1px rgba(255, 95, 5, 0.4);
+    color: transparent;
+}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #131314; }
+::-webkit-scrollbar-thumb { background: #353436; border-radius: 4px; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* === HEADER ANIMADO === */
+.header-shrink {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    background: rgba(10, 10, 10, 0.98) !important;
+}
+
+/* === REVEAL ON SCROLL === */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-scale {
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+.delay-500 { transition-delay: 0.5s; }
+.delay-600 { transition-delay: 0.6s; }
+
+/* === HERO PARALLAX === */
+.hero-image {
+    will-change: transform;
+    transition: transform 0.05s linear;
+}
+
+/* === PULSE BUTTON === */
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 95, 5, 0.5); }
+    50% { box-shadow: 0 0 0 16px rgba(255, 95, 5, 0); }
+}
+.cta-pulse { animation: pulse-glow 2.5s infinite; }
+.cta-pulse:hover {
+    animation: none;
+    box-shadow: 0 0 32px rgba(255, 95, 5, 0.6);
+}
+
+/* === SCROLL INDICATOR HERO === */
+.scroll-indicator {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(229, 226, 227, 0.4);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    animation: scroll-bounce 2s infinite;
+    text-transform: lowercase;
+}
+@keyframes scroll-bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+    50% { transform: translateX(-50%) translateY(8px); opacity: 1; }
+}
+
+/* === FAQ ACCORDION === */
+.faq-item {
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+.faq-item .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, padding 0.5s ease;
+}
+.faq-item.active .faq-answer {
+    max-height: 500px;
+    padding-top: 16px;
+}
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+    color: #ff5f05;
+}
+.faq-icon {
+    transition: transform 0.4s ease, color 0.4s ease;
+}
+
+/* === SMOOTH SCROLL === */
+html { scroll-behavior: smooth; }
+
+/* === MOBILE === */
+@media (max-width: 768px) {
+    .text-display-xl { font-size: 48px !important; line-height: 50px !important; }
+    .text-headline-lg { font-size: 32px !important; line-height: 36px !important; }
+    .text-headline-md { font-size: 24px !important; line-height: 28px !important; }
+    .py-stack-lg { padding-top: 48px !important; padding-bottom: 48px !important; }
+    .px-margin { padding-left: 20px !important; padding-right: 20px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-left, .reveal-right, .reveal-scale {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .cta-pulse, .scroll-indicator { animation: none !important; }
+}
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-white">
+
+<!-- ============================================================ -->
+<!-- HEADER -->
+<!-- ============================================================ -->
+<nav id="main-header" class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 max-w-full bg-zinc-950/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(255,95,5,0.2)] transition-all duration-500">
+    <div class="text-3xl font-black text-white lowercase tracking-tighter">reforge</div>
+    <div class="hidden md:flex items-center gap-8">
+        <a class="font-lexend lowercase font-black tracking-tighter text-zinc-400 hover:text-orange-500 hover:scale-105 transition-all duration-200" href="#metodo">método</a>
+        <a class="font-lexend lowercase font-black tracking-tighter text-zinc-400 hover:text-orange-500 hover:scale-105 transition-all duration-200" href="#rede">rede</a>
+        <a class="font-lexend lowercase font-black tracking-tighter text-zinc-400 hover:text-orange-500 hover:scale-105 transition-all duration-200" href="#cobertura">cobertura</a>
+        <a class="font-lexend lowercase font-black tracking-tighter text-zinc-400 hover:text-orange-500 hover:scale-105 transition-all duration-200" href="#professores">professores</a>
+    </div>
+    <div class="flex items-center gap-4">
+        <button class="hidden md:block font-lexend lowercase font-black tracking-tighter bg-primary-container text-white px-6 py-2 rounded hover:scale-105 hover:brightness-125 transition-all duration-200 active:scale-95">solicitar acesso</button>
+        <button id="mobile-menu-btn" class="md:hidden text-white p-2" aria-label="Menu">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-zinc-950/98 backdrop-blur-xl border-b border-white/10 flex-col py-6 px-6 gap-4">
+        <a class="font-lexend lowercase font-black text-white/80 hover:text-orange-500 block py-2" href="#metodo">método</a>
+        <a class="font-lexend lowercase font-black text-white/80 hover:text-orange-500 block py-2" href="#rede">rede</a>
+        <a class="font-lexend lowercase font-black text-white/80 hover:text-orange-500 block py-2" href="#cobertura">cobertura</a>
+        <a class="font-lexend lowercase font-black text-white/80 hover:text-orange-500 block py-2" href="#professores">professores</a>
+        <button class="bg-primary-container text-white px-6 py-3 rounded font-black lowercase w-full mt-2">solicitar acesso</button>
+    </div>
+</nav>
+
+<main class="pt-20">
+
+<!-- ============================================================ -->
+<!-- 1. HERO -->
+<!-- ============================================================ -->
+<section class="relative min-h-screen flex items-center overflow-hidden px-margin">
+    <div class="absolute inset-0 z-0">
+        <img id="hero-image" class="hero-image w-full h-full object-cover opacity-40 mix-blend-luminosity" data-alt="Atleta em treino intenso, alta performance, dramatic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrexN5XNRZ-aEH1DiwXNvPuGfjfhzlk-CNbYc3gAE6fH2oq0XPZ7URcD9u2YMUmFyCyxpbuQL8KsB3-e4322j3xmXG5ILvYk9z-IipAVAlCbSxMsSThFsalv1fZX21qL5vsbULQ170sAIJw-yQ3AKNOTbZpJt9gmleNPv_jqAcCQdVdYCONqD0jzxuw513k9s70k-xxpjBUgy1HU0FK2JKbma2WLA-5lr5DpH5DKPUQ37EHem42oV3D2dbZhG8nD1RE6hjx-fQfEuP"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent"></div>
+    </div>
+    <div class="relative z-10 w-full max-w-container-max mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-end">
+            <div class="lg:col-span-8">
+                <span class="inline-block px-3 py-1 mb-stack-md bg-primary-container/20 border border-primary-container/40 text-primary-container font-label-bold text-xs uppercase tracking-widest rounded-full reveal">REDE PRIVADA · SÃO PAULO · DESDE 2026</span>
+                <h1 class="font-display-xl text-display-xl lowercase mb-stack-md reveal delay-200">
+                    <span class="block text-white">o profissional certo.</span>
+                    <span class="block bg-gradient-to-r from-secondary-container to-primary-container bg-clip-text text-transparent">na primeira tentativa.</span>
+                </h1>
+                <p class="font-headline-md text-2xl text-orange-500 mb-stack-md max-w-2xl reveal delay-300">Chega de testar personal por tentativa e erro.</p>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-stack-lg reveal delay-400">
+                    O Método REFORGE — criado por Urso Castelo — entrega o profissional adequado ao seu corpo, sua rotina e seus objetivos. Tudo isso antes da primeira aula.
+                </p>
+                <div class="flex flex-wrap gap-4 reveal delay-500">
+                    <button class="cta-pulse kinetic-fire-gradient px-12 py-4 rounded-lg font-headline-md text-white text-lg hover:scale-105 transition-transform">
+                        solicitar anamnese gratuita
+                    </button>
+                    <button class="glass-panel px-12 py-4 rounded-lg font-headline-md text-white text-lg hover:bg-white/10 transition-colors flex items-center gap-2">
+                        conhecer o método
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+                <p class="font-label-bold text-xs uppercase tracking-widest text-zinc-500 mt-6 reveal delay-600">30 minutos · sem cartão · sem compromisso</p>
+            </div>
+
+            <!-- Stats Bento -->
+            <div class="hidden lg:grid lg:col-span-4 grid-cols-2 gap-3">
+                <div class="glass-panel p-6 reveal-scale delay-300">
+                    <div class="text-primary-container font-black text-5xl">50+</div>
+                    <div class="text-on-surface-variant lowercase text-xs tracking-widest mt-2">profissionais validados</div>
+                </div>
+                <div class="glass-panel p-6 reveal-scale delay-400">
+                    <div class="text-white font-black text-5xl">100%</div>
+                    <div class="text-on-surface-variant lowercase text-xs tracking-widest mt-2">atendimento domiciliar</div>
+                </div>
+                <div class="glass-panel p-6 reveal-scale delay-500">
+                    <div class="text-white font-black text-5xl">30d</div>
+                    <div class="text-on-surface-variant lowercase text-xs tracking-widest mt-2">garantia de troca</div>
+                </div>
+                <div class="glass-panel p-6 bg-tertiary/10 border-tertiary/30 reveal-scale delay-600">
+                    <div class="text-tertiary font-black text-5xl">24h</div>
+                    <div class="text-on-surface-variant lowercase text-xs tracking-widest mt-2">tempo de match</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-indicator hidden md:block">scroll ↓</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. O PROBLEMA -->
+<!-- ============================================================ -->
+<section class="py-stack-lg px-margin max-w-container-max mx-auto">
+    <div class="mb-stack-lg">
+        <span class="font-label-bold text-xs uppercase tracking-widest text-primary-container reveal">ANTES DE NÓS</span>
+        <h2 class="font-headline-lg text-headline-lg text-white lowercase border-l-8 border-primary-container pl-6 mt-4 reveal delay-100">
+            o jeito errado de<br/>contratar treinador.
+        </h2>
+        <p class="font-body-lg text-zinc-400 mt-4 max-w-xl pl-7 reveal delay-200">Você reconhece pelo menos um desses cenários.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-100">
+            <span class="material-symbols-outlined text-primary-container text-5xl mb-4">search_off</span>
+            <h3 class="font-headline-md text-white mb-3">Você contrata por foto</h3>
+            <p class="text-on-surface-variant">Bonito no Instagram não significa preparado pra atender você. Você só descobre depois que já pagou — e perdeu tempo.</p>
+        </div>
+        <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-200">
+            <span class="material-symbols-outlined text-primary-container text-5xl mb-4">autorenew</span>
+            <h3 class="font-headline-md text-white mb-3">Você troca toda hora</h3>
+            <p class="text-on-surface-variant">Cada profissional novo é uma nova adaptação, uma nova anamnese improvisada, uma nova frustração. Resultado: você desanima antes do corpo evoluir.</p>
+        </div>
+        <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-300">
+            <span class="material-symbols-outlined text-primary-container text-5xl mb-4">sentiment_dissatisfied</span>
+            <h3 class="font-headline-md text-white mb-3">Você desiste no meio</h3>
+            <p class="text-on-surface-variant">Sem método, sem fit, sem continuidade. O treino vira fardo, a agenda vira inimiga, e o objetivo continua na lista de "ano que vem".</p>
+        </div>
+    </div>
+
+    <p class="text-center font-headline-md text-2xl text-white mt-stack-lg max-w-3xl mx-auto reveal delay-400">
+        O problema não é você.<br/>
+        É um mercado que entrega <span class="text-primary-container">aleatoriedade</span> onde deveria entregar <span class="text-primary-container">critério</span>.
+    </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. O QUE VOCÊ GANHA -->
+<!-- ============================================================ -->
+<section class="py-stack-lg px-margin bg-surface-container-lowest">
+    <div class="max-w-container-max mx-auto">
+        <div class="mb-stack-lg text-center">
+            <span class="font-label-bold text-xs uppercase tracking-widest text-primary-container reveal">O QUE MUDA NA SUA VIDA</span>
+            <h2 class="font-display-xl text-headline-lg md:text-display-xl text-white lowercase mt-4 reveal delay-100">
+                resultados que você sente<br/>na primeira semana.
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[600px]">
+            <!-- Quadrante 1 (large, fire gradient) -->
+            <div class="md:col-span-8 kinetic-fire rounded-xl p-12 flex flex-col justify-end relative overflow-hidden reveal-scale">
+                <div class="absolute top-8 right-8 opacity-20">
+                    <span class="material-symbols-outlined text-white text-9xl">target</span>
+                </div>
+                <span class="material-symbols-outlined text-white text-5xl mb-4">target</span>
+                <h3 class="font-headline-md text-3xl text-white mb-3">Direção, não tentativa</h3>
+                <p class="text-white/80 text-lg max-w-md">Saber exatamente o que fazer, quando fazer e com quem fazer. Sem teste, sem dúvida, sem improviso.</p>
+            </div>
+            <!-- Quadrante 2 (purple) -->
+            <div class="md:col-span-4 bg-secondary-container/30 border border-secondary-container/40 rounded-xl p-8 flex flex-col justify-end reveal-scale delay-200">
+                <span class="material-symbols-outlined text-secondary text-5xl mb-4">schedule</span>
+                <h3 class="font-headline-md text-white mb-3">Tempo de volta no seu dia</h3>
+                <p class="text-on-surface-variant">Ninguém precisa virar caçador de personal. A REFORGE faz o trabalho pesado: você só treina.</p>
+            </div>
+            <!-- Quadrante 3 (glass) -->
+            <div class="md:col-span-4 glass-panel rounded-xl p-8 flex flex-col justify-end reveal-scale delay-300">
+                <span class="material-symbols-outlined text-primary-container text-5xl mb-4">health_and_safety</span>
+                <h3 class="font-headline-md text-white mb-3">Segurança em casa</h3>
+                <p class="text-on-surface-variant">Profissionais com background verificado, CREF ativo e curadoria pessoal de Urso Castelo. Quem entra na sua casa não é qualquer um.</p>
+            </div>
+            <!-- Quadrante 4 (large glass) -->
+            <div class="md:col-span-8 glass-panel rounded-xl p-12 flex flex-col justify-end relative overflow-hidden reveal-scale delay-400">
+                <div class="absolute top-8 right-8 opacity-10">
+                    <span class="font-display-xl text-9xl text-white select-none">+</span>
+                </div>
+                <span class="material-symbols-outlined text-tertiary text-5xl mb-4">trending_up</span>
+                <h3 class="font-headline-md text-3xl text-white mb-3">Evolução real, mensurável</h3>
+                <p class="text-on-surface-variant text-lg max-w-md">Acompanhamento contínuo. Se em 30 dias o match não gerou progresso, trocamos sem custo. Você não fica amarrado a quem não entrega.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. O MÉTODO REFORGE -->
+<!-- ============================================================ -->
+<section id="metodo" class="py-stack-lg px-margin max-w-container-max mx-auto">
+    <div class="mb-stack-lg">
+        <span class="font-label-bold text-xs uppercase tracking-widest text-primary-container reveal">MÉTODO CRIADO POR URSO CASTELO</span>
+        <h2 class="font-display-xl text-headline-lg md:text-display-xl text-white lowercase mt-4 reveal delay-100">
+            três etapas.<br/>nenhuma automatizada.
+        </h2>
+        <p class="font-body-lg text-on-surface-variant max-w-2xl mt-4 reveal delay-200">
+            O que diferencia REFORGE de qualquer marketplace é simples: nada aqui é feito por algoritmo. Todo match passa por julgamento humano com 20+ anos de mercado.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-100">
+            <div class="font-display-xl text-7xl text-primary-container/30 mb-4">01</div>
+            <h3 class="font-headline-md text-white mb-4">Anamnese</h3>
+            <p class="text-on-surface-variant mb-6">Conversa de 30 minutos antes de qualquer indicação. Mapeamos objetivos, restrições físicas, agenda real, perfil emocional, histórico de treino. É o que nenhum personal de Instagram faz — e é o que muda tudo.</p>
+            <div class="flex items-center gap-2 pt-4 border-t border-white/10">
+                <span class="material-symbols-outlined text-primary-container text-lg">timer</span>
+                <span class="font-label-bold text-sm text-primary-container uppercase tracking-widest">30 min · gratuita</span>
+            </div>
+        </div>
+        <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-300">
+            <div class="font-display-xl text-7xl text-primary-container/30 mb-4">02</div>
+            <h3 class="font-headline-md text-white mb-4">Match</h3>
+            <p class="text-on-surface-variant mb-6">Selecionamos manualmente o profissional certo da rede. Não o disponível. Não o mais próximo. O adequado ao seu corpo, à sua rotina e ao seu objetivo. Match feito por curador humano, não por algoritmo.</p>
+            <div class="flex items-center gap-2 pt-4 border-t border-white/10">
+                <span class="material-symbols-outlined text-primary-container text-lg">target</span>
+                <span class="font-label-bold text-sm text-primary-container uppercase tracking-widest">resposta em 24h</span>
+            </div>
+        </div>
+        <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-500">
+            <div class="font-display-xl text-7xl text-primary-container/30 mb-4">03</div>
+            <h3 class="font-headline-md text-white mb-4">Garantia</h3>
+            <p class="text-on-surface-variant mb-6">Não adaptou em 30 dias? Trocamos o profissional. Sem custo, sem desconforto, sem voltar à estaca zero. A curadoria continua trabalhando até você encontrar o match certo.</p>
+            <div class="flex items-center gap-2 pt-4 border-t border-white/10">
+                <span class="material-symbols-outlined text-primary-container text-lg">verified</span>
+                <span class="font-label-bold text-sm text-primary-container uppercase tracking-widest">troca sem custo</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. URSO CASTELO -->
+<!-- ============================================================ -->
+<section class="py-stack-lg px-margin bg-surface-container-lowest">
+    <div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+        <!-- Foto / Visual -->
+        <div class="lg:col-span-5 reveal-left">
+            <div class="aspect-[4/5] overflow-hidden rounded-xl relative glass-panel">
+                <img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Urso Castelo, fundador da REFORGE" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVc0AIGu-QCWjrS9TnmDS7rxtrktK5_YQ1RXzBXfoii7zV75eqDtGeS9mQTzaA_bDZEn32X_sQoRI6uoBiUf-bKx3txoxswwKx7TvZ6Fpai7akAivlyRoYEnUg2guwIAJCdzb5Eek5eu1mGhdc87e_fxFeyINuLIrn49Et4HNtEincqwQFeRAX2hMGYTzOHUtIXjwnFqizCUFoYrmPWX7c7NYPo8K27YeFUQnMCq8cJ5pJ3cHuQfAsMMLCucA8RxOkget3ae03G3AU"/>
+                <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-zinc-950 w-full">
+                    <span class="font-label-bold text-xs uppercase tracking-widest text-primary-container">FUNDADOR & CRIADOR DO MÉTODO</span>
+                    <h3 class="font-headline-lg text-white lowercase mt-2">urso castelo</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manifesto -->
+        <div class="lg:col-span-7 reveal-right delay-200">
+            <span class="font-label-bold text-xs uppercase tracking-widest text-primary-container">FUNDADOR</span>
+            <h2 class="font-display-xl text-headline-lg md:text-display-xl text-white lowercase mt-4 mb-stack-md">
+                <span class="text-stroke">urso</span><br/>castelo.
+            </h2>
+            <p class="font-headline-md text-2xl text-orange-500 mb-stack-md leading-tight">
+                20+ anos forjando atletas, lutadores e gente comum que decidiu levar o próprio corpo a sério.
+            </p>
+
+            <div class="space-y-stack-md mb-stack-lg border-l-4 border-primary-container pl-6">
+                <p class="font-body-lg text-on-surface-variant text-lg leading-relaxed">
+                    "Comecei a treinar gente em academia, depois passei pra atendimento domiciliar, depois pra atletas de competição. Em todo lugar que entrei, encontrei o mesmo problema: bons profissionais sem visibilidade e bons clientes sem onde encontrá-los."
+                </p>
+                <p class="font-body-lg text-on-surface-variant text-lg leading-relaxed">
+                    "REFORGE existe porque cansei de ver pessoas contratando pelo Instagram, trocando de personal a cada 3 meses, desistindo do próprio corpo por falta de método."
+                </p>
+                <p class="font-body-lg text-white text-lg leading-relaxed font-bold">
+                    "Aqui não tem milagre. Tem critério, tem rigor, tem curadoria humana. E tem garantia: se o match não funcionar, a gente troca. Você não fica refém de ninguém."
+                </p>
+                <p class="font-label-bold text-sm text-primary-container uppercase tracking-widest pt-4">— Urso Castelo, Fundador</p>
+            </div>
+
+            <!-- Stats Bento -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-stack-md">
+                <div class="glass-panel p-4 text-center">
+                    <div class="font-display-xl text-3xl text-primary-container">20+</div>
+                    <div class="font-label-bold text-[10px] uppercase tracking-widest text-zinc-500 mt-1">anos no mercado</div>
+                </div>
+                <div class="glass-panel p-4 text-center">
+                    <div class="font-display-xl text-3xl text-white">500+</div>
+                    <div class="font-label-bold text-[10px] uppercase tracking-widest text-zinc-500 mt-1">atletas atendidos</div>
+                </div>
+                <div class="glass-panel p-4 text-center">
+                    <div class="font-display-xl text-3xl text-white">3</div>
+                    <div class="font-label-bold text-[10px] uppercase tracking-widest text-zinc-500 mt-1">modalidades</div>
+                </div>
+                <div class="glass-panel p-4 text-center bg-tertiary/10 border-tertiary/30">
+                    <div class="font-display-xl text-3xl text-tertiary">100%</div>
+                    <div class="font-label-bold text-[10px] uppercase tracking-widest text-zinc-500 mt-1">via boca a boca</div>
+                </div>
+            </div>
+
+            <button class="kinetic-fire-gradient px-8 py-4 rounded-lg font-headline-md text-white hover:scale-105 transition-transform flex items-center gap-3">
+                falar diretamente com urso
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. A REDE -->
+<!-- ============================================================ -->
+<section id="rede" class="py-stack-lg">
+    <div class="max-w-container-max mx-auto px-margin mb-stack-md">
+        <span class="font-label-bold text-xs uppercase tracking-widest text-primary-container reveal">A REDE</span>
+        <h2 class="font-headline-lg text-headline-lg text-white lowercase mt-4 reveal delay-100">
+            profissionais que você<br/>não encontra sozinho.
+        </h2>
+        <p class="font-body-lg text-on-surface-variant max-w-2xl mt-4 reveal delay-200">
+            Personal trainers, coaches de luta, especialistas em movimento. Todos validados pessoalmente por Urso Castelo. Nenhum em marketplace.
+        </p>
+    </div>
+
+    <!-- Cards horizontal scroll -->
+    <div class="flex overflow-x-auto gap-gutter px-margin pb-stack-md no-scrollbar">
+        <!-- Card 1 -->
+        <div class="flex-none w-72 group reveal-scale delay-100">
+            <div class="aspect-[3/4] overflow-hidden rounded-xl mb-4 relative glass-panel">
+                <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtviZsjSOq8rm-5PCLRgavNJFL2Rd77a-TF3PXLhf76Bu6WlBu_J_0uK7-EjNFXPYLwJsDbdv2eZlEUhKpy10fR8YSDpxYMA_C8gQWpoW8xxe4lJZOkhS57PeK0MCJci3f54axGM_sxEcy5ZL3olJdd52DYNHnCxYJ3JsJDjlNIAjFLWnVYI6g2FibVZo7AOiBb9O9E1N4t2AI_KDt4e61hWxtGx9rwaMFbuqRLqoqVMj0ACosjHsny2_wbpYBIOduNMFTfwRm1aMG"/>
+                <div class="absolute top-4 right-4 bg-primary-container px-3 py-1 rounded text-[10px] font-black uppercase text-white">ELITE</div>
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4">
+                    <h4 class="font-headline-md text-white lowercase mb-1">ref. #091</h4>
+                    <p class="text-zinc-400 text-sm">Biomecânica Aplicada</p>
+                    <p class="text-primary-container text-xs font-label-bold mt-1">12 anos · CREF Ativo</p>
+                </div>
+            </div>
+            <p class="text-xs text-zinc-500"><span class="text-zinc-300 font-bold">Match ideal:</span> reabilitação, pós-cirúrgico, idosos ativos</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flex-none w-72 group reveal-scale delay-200">
+            <div class="aspect-[3/4] overflow-hidden rounded-xl mb-4 relative glass-panel">
+                <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx_BkkMh1t7zfpDzvicB5eyRNbii-tqpFqRq1a95tSu27iqufL8L4w0i_cWaF_v6Ul9ESen9J8y9nLufat0x5tiNoBbq3GHoJQDEyFIWcq48JnbXXCbY2wQyf8B9-t4KKCpISJlQQP1alCHhtVct4oLyaGpYwaKm3qz1B3Hevn3LTpofan16pTcINS4BJDQCh1Yek_kCweIpnFwbwp5sz67MfAhz9S1fvYAhrb9iNJH92j4dqZRqjjEEQ-pczdY6lrc9Lgbf9COjxP"/>
+                <div class="absolute top-4 right-4 bg-secondary-container px-3 py-1 rounded text-[10px] font-black uppercase text-white">STANDARD</div>
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4">
+                    <h4 class="font-headline-md text-white lowercase mb-1">ref. #114</h4>
+                    <p class="text-zinc-400 text-sm">Preparação para Luta</p>
+                    <p class="text-primary-container text-xs font-label-bold mt-1">8 anos · Faixa Marrom BJJ</p>
+                </div>
+            </div>
+            <p class="text-xs text-zinc-500"><span class="text-zinc-300 font-bold">Match ideal:</span> defesa pessoal, condicionamento, iniciantes</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flex-none w-72 group reveal-scale delay-300">
+            <div class="aspect-[3/4] overflow-hidden rounded-xl mb-4 relative glass-panel">
+                <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxWKaRE7gvKV0SViYRe_Tmgj9u4-0oELlKTMG0pgcrWq94W8to-x7LA4emJCBw0coLXH56nCT8z3GvJky65-9F3NMmaoy6zT7lwxKxOvbqUKJSkz5ESzqhoweaJrAaeGqIf6bX64DfbhLYv2cY59TfU91f2GTCeu5caCKwKYIdCGyA_3rE8b0O96stnvZ47hLpIbuqfAUshdoZVuK8osvRH-BVUvc0rVBIPMW5-IwvigMz6AHYNsv5sCH146d0-VO9D2oAb5Q140uE"/>
+                <div class="absolute top-4 right-4 bg-primary-container px-3 py-1 rounded text-[10px] font-black uppercase text-white">ELITE</div>
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4">
+                    <h4 class="font-headline-md text-white lowercase mb-1">ref. #042</h4>
+                    <p class="text-zinc-400 text-sm">Reabilitação Avançada</p>
+                    <p class="text-primary-container text-xs font-label-bold mt-1">15 anos · Esp. Lesões</p>
+                </div>
+            </div>
+            <p class="text-xs text-zinc-500"><span class="text-zinc-300 font-bold">Match ideal:</span> lesão prévia, joelho, coluna, ombro</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flex-none w-72 group reveal-scale delay-400">
+            <div class="aspect-[3/4] overflow-hidden rounded-xl mb-4 relative glass-panel">
+                <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgaeO1Q9moYqnJdztidN2Q3QSBta5VsRUIcgi2vVSJeFaqWBY0WiRNM8mfVrvB7S_lXcXOecJUAKhT4LG385aTl1FdrEgE7fpluVS0uNmbyzX78_HlvTzaVvVt43IxQhr4x1cBRPgD7jq82lzlMv8vlr1Za6lQEIT8n2PiX9Zn-MqmTMesF6KIBjnr8or3oO7KtomYG71FtfSiIx7A1Nsxdrz3eN4XF1zUWDJxMvwtnM8iE1uqOgZCSMkT2xxoTqYunjL7cIm4KOgz"/>
+                <div class="absolute top-4 right-4 bg-primary-container px-3 py-1 rounded text-[10px] font-black uppercase text-white">ELITE</div>
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4">
+                    <h4 class="font-headline-md text-white lowercase mb-1">ref. #027</h4>
+                    <p class="text-zinc-400 text-sm">Mobilidade & Defesa</p>
+                    <p class="text-primary-container text-xs font-label-bold mt-1">10 anos · Muay Thai</p>
+                </div>
+            </div>
+            <p class="text-xs text-zinc-500"><span class="text-zinc-300 font-bold">Match ideal:</span> mulheres, prevenção, agenda apertada</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="flex-none w-72 group reveal-scale delay-500">
+            <div class="aspect-[3/4] overflow-hidden rounded-xl mb-4 relative glass-panel">
+                <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUMxc_cR3qZwMG3HfqLXyRmzQgVDfWoNBKHaGGlCoXm9bTecgExGBPPDrYDWcy2iSZl-1t_ogp77BWfnPk_dTL1atoXr_4OSrYpbSJOezafDxB-Zg0tTjrtG_SidvDv-BigiVtk2T8t-RGSZ7B4KV9K1xspRRK4BIN_qMzMeHCe3PcW7NcSHtmADYtCE1CWs6fhbefU7cmCfR7_kwTOGSnUtpliBPE6hlg7ewAAriArtMND7PHw4XOtU5aM8nZw1SkGVrf3WaIveOn"/>
+                <div class="absolute top-4 right-4 bg-secondary-container px-3 py-1 rounded text-[10px] font-black uppercase text-white">STANDARD</div>
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4">
+                    <h4 class="font-headline-md text-white lowercase mb-1">ref. #156</h4>
+                    <p class="text-zinc-400 text-sm">Yoga & Pilates</p>
+                    <p class="text-primary-container text-xs font-label-bold mt-1">7 anos · Form. Internacional</p>
+                </div>
+            </div>
+            <p class="text-xs text-zinc-500"><span class="text-zinc-300 font-bold">Match ideal:</span> gestantes, pós-parto, alta performance mental</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="flex-none w-72 group reveal-scale delay-600">
+            <div class="aspect-[3/4] overflow-hidden rounded-xl mb-4 relative glass-panel">
+                <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqVQUOIeQ_ijad3eUvWwbPX42dxH88qhj2BdJCGB8G9WIbZOXGhlk2LOvgnSuQF_8QbsYGW4heSx5HR0eAVNy6ORq4pZqdb6yIY1cEZE-vcGEg6NJiOVakxebC9D52sZgoiQcsTkgzI8DzXIpXljiSIKkB8xnU6mH5LC1daB6zTdmTAm4fmSdujqJrhsmWU0qHQHBR_MNHE_8d-nCQH3D4eyGpznMcdsQ7_IdzJmBurqMuKuLZna2qoV5i63IuNNauuBfUiqN5wsf-"/>
+                <div class="absolute top-4 right-4 bg-primary-container px-3 py-1 rounded text-[10px] font-black uppercase text-white">ELITE</div>
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4">
+                    <h4 class="font-headline-md text-white lowercase mb-1">ref. #008</h4>
+                    <p class="text-zinc-400 text-sm">Treinamento Adaptado</p>
+                    <p class="text-primary-container text-xs font-label-bold mt-1">18 anos · Esp. TEA</p>
+                </div>
+            </div>
+            <p class="text-xs text-zinc-500"><span class="text-zinc-300 font-bold">Match ideal:</span> crianças, perfis especiais, necessidades específicas</p>
+        </div>
+    </div>
+
+    <p class="text-center text-on-surface-variant max-w-2xl mx-auto px-margin mt-stack-md italic reveal">
+        Os perfis são anônimos por design. A identidade vem depois do match — porque o que importa é o fit, não a foto.
+    </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. SOZINHO VS REFORGE -->
+<!-- ============================================================ -->
+<section class="py-stack-lg px-margin max-w-container-max mx-auto">
+    <div class="text-center mb-stack-lg">
+        <span class="font-label-bold text-xs uppercase tracking-widest text-primary-container reveal">COMPARAÇÃO DIRETA</span>
+        <h2 class="font-display-xl text-headline-lg md:text-display-xl text-white lowercase mt-4 reveal delay-100">
+            contratar sozinho<br/>ou via reforge?
+        </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Coluna Sozinho -->
+        <div class="glass-panel rounded-xl p-8 opacity-70 reveal-left">
+            <div class="flex items-center gap-3 mb-stack-md">
+                <span class="material-symbols-outlined text-zinc-500 text-3xl">person</span>
+                <h3 class="font-headline-md text-zinc-400">Sem REFORGE</h3>
+            </div>
+            <ul class="space-y-4">
+                <li class="flex items-start gap-3 text-zinc-500">
+                    <span class="material-symbols-outlined text-red-500 mt-1">close</span>
+                    <span>Buscar perfis no Instagram às cegas</span>
+                </li>
+                <li class="flex items-start gap-3 text-zinc-500">
+                    <span class="material-symbols-outlined text-red-500 mt-1">close</span>
+                    <span>Conversar com 5-10 pessoas por DM</span>
+                </li>
+                <li class="flex items-start gap-3 text-zinc-500">
+                    <span class="material-symbols-outlined text-red-500 mt-1">close</span>
+                    <span>Comprar pacote de aulas no escuro</span>
+                </li>
+                <li class="flex items-start gap-3 text-zinc-500">
+                    <span class="material-symbols-outlined text-red-500 mt-1">close</span>
+                    <span>Descobrir o fit (ou a falta dele) na 3ª aula</span>
+                </li>
+                <li class="flex items-start gap-3 text-zinc-500">
+                    <span class="material-symbols-outlined text-red-500 mt-1">close</span>
+                    <span>Pagar pra cancelar e começar de novo</span>
+                </li>
+                <li class="flex items-start gap-3 text-zinc-500">
+                    <span class="material-symbols-outlined text-red-500 mt-1">close</span>
+                    <span>Sem garantia, sem suporte, sem critério</span>
+                </li>
+            </ul>
+            <div class="mt-stack-md pt-6 border-t border-white/10">
+                <p class="text-xs text-zinc-500 uppercase tracking-widest mb-2">Custo médio</p>
+                <p class="text-2xl font-bold text-zinc-400">2-3 meses + R$ 1.500-3.000 jogados fora</p>
+            </div>
+        </div>
+
+        <!-- Coluna REFORGE -->
+        <div class="kinetic-fire rounded-xl p-8 relative overflow-hidden reveal-right delay-200" style="box-shadow: 0 0 40px rgba(255, 95, 5, 0.3);">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+            <div class="flex items-center gap-3 mb-stack-md relative">
+                <span class="material-symbols-outlined text-white text-3xl">workspace_premium</span>
+                <h3 class="font-headline-md text-white">Com REFORGE</h3>
+            </div>
+            <ul class="space-y-4 relative">
+                <li class="flex items-start gap-3 text-white">
+                    <span class="material-symbols-outlined text-white mt-1">check_circle</span>
+                    <span>Anamnese de 30 minutos com curador</span>
+                </li>
+                <li class="flex items-start gap-3 text-white">
+                    <span class="material-symbols-outlined text-white mt-1">check_circle</span>
+                    <span>Match feito por humano com 20 anos de mercado</span>
+                </li>
+                <li class="flex items-start gap-3 text-white">
+                    <span class="material-symbols-outlined text-white mt-1">check_circle</span>
+                    <span>Profissional pré-validado tecnica e comportamentalmente</span>
+                </li>
+                <li class="flex items-start gap-3 text-white">
+                    <span class="material-symbols-outlined text-white mt-1">check_circle</span>
+                    <span>Acompanhamento contínuo da satisfação</span>
+                </li>
+                <li class="flex items-start gap-3 text-white">
+                    <span class="material-symbols-outlined text-white mt-1">check_circle</span>
+                    <span>Garantia de troca em 30 dias sem custo</span>
+                </li>
+                <li class="flex items-start gap-3 text-white">
+                    <span class="material-symbols-outlined text-white mt-1">check_circle</span>
+                    <span>Suporte direto via WhatsApp</span>
+                </li>
+            </ul>
+            <div class="mt-stack-md pt-6 border-t border-white/20 relative">
+                <p class="text-xs text-white/60 uppercase tracking-widest mb-2">Tempo até começar</p>
+                <p class="text-2xl font-bold text-white">24-48 horas, com fit garantido</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-stack-lg reveal">
+        <button class="cta-pulse kinetic-fire-gradient px-12 py-4 rounded-lg font-headline-md text-white hover:scale-105 transition-transform">
+            quero começar pelo método certo
+        </button>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 8. PARA QUEM (CENÁRIOS) -->
+<!-- ============================================================ -->
+<section class="py-stack-lg px-margin bg-surface-container-lowest">
+    <div class="max-w-container-max mx-auto">
+        <div class="mb-stack-lg">
+            <span class="font-label-bold text-xs uppercase tracking-widest text-primary-container reveal">CASOS QUE A GENTE ATENDE</span>
+            <h2 class="font-display-xl text-headline-lg md:text-display-xl text-white lowercase mt-4 reveal delay-100">
+                reforge é para você se...
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+            <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-100">
+                <span class="material-symbols-outlined text-primary-container text-4xl mb-4">work</span>
+                <h3 class="font-headline-md text-white text-xl mb-3">Você é executivo com agenda apertada</h3>
+                <p class="text-on-surface-variant">Tempo é seu ativo mais caro. REFORGE entrega o profissional que vai à sua casa ou condomínio no horário que CABE — sem deslocamento, sem academia lotada.</p>
+            </div>
+            <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-200">
+                <span class="material-symbols-outlined text-primary-container text-4xl mb-4">family_restroom</span>
+                <h3 class="font-headline-md text-white text-xl mb-3">Você é mãe ou pai querendo qualidade pros filhos</h3>
+                <p class="text-on-surface-variant">Inclusive perfis especiais (TEA, TDAH, condições motoras). Profissionais com formação específica que entendem que treinar criança não é "academia adaptada".</p>
+            </div>
+            <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-300">
+                <span class="material-symbols-outlined text-primary-container text-4xl mb-4">woman</span>
+                <h3 class="font-headline-md text-white text-xl mb-3">Você é mulher buscando segurança e privacidade</h3>
+                <p class="text-on-surface-variant">Defesa pessoal, treino em casa, atendimento por mulher se for sua preferência. Triagem rigorosa de quem entra no seu espaço.</p>
+            </div>
+            <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-100">
+                <span class="material-symbols-outlined text-primary-container text-4xl mb-4">elderly</span>
+                <h3 class="font-headline-md text-white text-xl mb-3">Você (ou um pai/mãe) tem 60+ e quer manter ativo</h3>
+                <p class="text-on-surface-variant">Profissionais com formação em treinamento adaptado, reabilitação, prevenção de queda. Atendimento domiciliar, sem stress de academia.</p>
+            </div>
+            <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-200">
+                <span class="material-symbols-outlined text-primary-container text-4xl mb-4">healing</span>
+                <h3 class="font-headline-md text-white text-xl mb-3">Você está se recuperando de lesão ou cirurgia</h3>
+                <p class="text-on-surface-variant">Match com profissional especializado em reabilitação. Não é personal genérico tentando adaptar — é especialista que já trabalhou com seu tipo de quadro.</p>
+            </div>
+            <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-300">
+                <span class="material-symbols-outlined text-primary-container text-4xl mb-4">sports_martial_arts</span>
+                <h3 class="font-headline-md text-white text-xl mb-3">Você quer aprender luta com método sério</h3>
+                <p class="text-on-surface-variant">Muay Thai, Boxe, BJJ, MMA. Coaches com histórico real de competição ou ensino. Treino em casa, condomínio ou estúdio parceiro.</p>
+            </div>
+        </div>
+
+        <p class="text-center text-on-surface-variant mt-stack-md italic max-w-2xl mx-auto reveal">
+            Não se encaixou em nenhum? Conta pra gente. A rede tem mais profissionais do que essa página comporta.
+        </p>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 9. COBERTURA -->
+<!-- ============================================================ -->
+<section id="cobertura" class="py-stack-lg px-margin max-w-container-max mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-stack-lg items-center">
+        <div class="reveal-left">
+            <span class="font-label-bold text-xs uppercase tracking-widest text-primary-container">ATENDIMENTO ATUAL</span>
+            <h2 class="font-headline-lg text-headline-lg text-white lowercase mt-4 mb-stack-md">
+                zona norte<br/>de são paulo.
+            </h2>
+            <p class="font-body-lg text-on-surface-variant mb-stack-md">
+                Operamos com densidade antes de operar com escala. É assim que garantimos qualidade, agilidade e match real. Expansão para Zona Leste e Zona Oeste prevista para 2027.
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 mb-stack-md">
+                <div class="border-b border-white/10 py-3 font-label-bold text-sm uppercase tracking-widest text-zinc-400 hover:text-primary-container hover:border-primary-container transition-colors cursor-default">Santana</div>
+                <div class="border-b border-white/10 py-3 font-label-bold text-sm uppercase tracking-widest text-zinc-400 hover:text-primary-container hover:border-primary-container transition-colors cursor-default">Cantareira</div>
+                <div class="border-b border-white/10 py-3 font-label-bold text-sm uppercase tracking-widest text-zinc-400 hover:text-primary-container hover:border-primary-container transition-colors cursor-default">Parada Inglesa</div>
+                <div class="border-b border-white/10 py-3 font-label-bold text-sm uppercase tracking-widest text-zinc-400 hover:text-primary-container hover:border-primary-container transition-colors cursor-default">Jardim São Paulo</div>
+                <div class="border-b border-white/10 py-3 font-label-bold text-sm uppercase tracking-widest text-zinc-400 hover:text-primary-container hover:border-primary-container transition-colors cursor-default">Mandaqui</div>
+                <div class="border-b border-white/10 py-3 font-label-bold text-sm uppercase tracking-widest text-zinc-400 hover:text-primary-container hover:border-primary-container transition-colors cursor-default">Tucuruvi</div>
+                <div class="border-b border-white/10 py-3 font-label-bold text-sm uppercase tracking-widest text-zinc-400 hover:text-primary-container hover:border-primary-container transition-colors cursor-default">Tremembé</div>
+                <div class="border-b border-white/10 py-3 font-label-bold text-sm uppercase tracking-widest text-zinc-400 hover:text-primary-container hover:border-primary-container transition-colors cursor-default">Casa Verde</div>
+                <div class="border-b border-white/10 py-3 font-label-bold text-sm uppercase tracking-widest text-zinc-400 hover:text-primary-container hover:border-primary-container transition-colors cursor-default">Vila Maria</div>
+                <div class="border-b border-white/10 py-3 font-label-bold text-sm uppercase tracking-widest text-zinc-400 hover:text-primary-container hover:border-primary-container transition-colors cursor-default">Vila Guilherme</div>
+            </div>
+
+            <button class="glass-panel px-8 py-4 rounded-lg font-headline-md text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                fora da área? entre na lista de espera
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+        </div>
+
+        <div class="reveal-right delay-200">
+            <div class="aspect-square glass-panel rounded-xl relative overflow-hidden flex items-center justify-center">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary-container/10 to-secondary-container/10"></div>
+                <div class="relative text-center">
+                    <span class="material-symbols-outlined text-primary-container text-9xl">location_on</span>
+                    <p class="font-label-bold text-xs uppercase tracking-widest text-zinc-500 mt-4">REDE PRIVADA · ZN SP</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 10. PARA PROFESSORES -->
+<!-- ============================================================ -->
+<section id="professores" class="py-stack-lg px-margin relative overflow-hidden">
+    <div class="absolute inset-0 kinetic-fire-gradient opacity-10"></div>
+    <div class="max-w-container-max mx-auto relative">
+        <div class="text-center mb-stack-lg">
+            <span class="font-label-bold text-xs uppercase tracking-widest text-primary-container reveal">PARA PROFISSIONAIS</span>
+            <h2 class="font-display-xl text-headline-lg md:text-display-xl text-white lowercase mt-4 reveal delay-100">
+                você é coach,<br/>personal ou professor?
+            </h2>
+            <p class="font-headline-md text-2xl text-orange-500 max-w-3xl mx-auto mt-stack-md reveal delay-200">
+                Ser parte da rede REFORGE não é estar em mais um marketplace.
+            </p>
+            <p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto mt-stack-sm reveal delay-300">
+                É integrar uma curadoria fechada, validada por Urso Castelo.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-stack-lg">
+            <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-100">
+                <span class="material-symbols-outlined text-primary-container text-5xl mb-4">verified_user</span>
+                <h3 class="font-headline-md text-white mb-3">Captação qualificada</h3>
+                <p class="text-on-surface-variant">Lead pré-aquecido com fit. Você não recebe contato genérico — recebe cliente que já passou pela anamnese e foi escolhido pra você.</p>
+            </div>
+            <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-200">
+                <span class="material-symbols-outlined text-primary-container text-5xl mb-4">payments</span>
+                <h3 class="font-headline-md text-white mb-3">Sem inadimplência</h3>
+                <p class="text-on-surface-variant">REFORGE é o hub de pagamento. Aluno paga a gente, a gente repassa pra você. Sem cobrança, sem chargeback, sem dor de cabeça.</p>
+            </div>
+            <div class="glass-panel rounded-xl p-8 glow-hover-orange reveal delay-300">
+                <span class="material-symbols-outlined text-primary-container text-5xl mb-4">workspace_premium</span>
+                <h3 class="font-headline-md text-white mb-3">Selo de credibilidade</h3>
+                <p class="text-on-surface-variant">Estar na rede REFORGE significa ter passado pelo filtro de Urso Castelo. Isso é currículo. Isso vale pra vida inteira.</p>
+            </div>
+        </div>
+
+        <!-- Critérios -->
+        <div class="glass-panel rounded-xl p-stack-lg max-w-3xl mx-auto reveal-scale delay-200">
+            <span class="font-label-bold text-xs uppercase tracking-widest text-primary-container">CRITÉRIOS DE ENTRADA</span>
+            <h3 class="font-headline-md text-white mt-3 mb-stack-md">Pra entrar na rede você precisa ter:</h3>
+            <ul class="space-y-3 mb-stack-md">
+                <li class="flex items-center gap-3 text-on-surface-variant">
+                    <span class="material-symbols-outlined text-primary-container">arrow_forward</span>
+                    <span>Mínimo 3 anos de experiência</span>
+                </li>
+                <li class="flex items-center gap-3 text-on-surface-variant">
+                    <span class="material-symbols-outlined text-primary-container">arrow_forward</span>
+                    <span>CREF ativo (personal) ou certificação técnica equivalente</span>
+                </li>
+                <li class="flex items-center gap-3 text-on-surface-variant">
+                    <span class="material-symbols-outlined text-primary-container">arrow_forward</span>
+                    <span>Disponibilidade pra atendimento domiciliar/condomínio</span>
+                </li>
+                <li class="flex items-center gap-3 text-on-surface-variant">
+                    <span class="material-symbols-outlined text-primary-container">arrow_forward</span>
+                    <span>Aprovação em entrevista presencial com Urso Castelo</span>
+                </li>
+                <li class="flex items-center gap-3 text-on-surface-variant">
+                    <span class="material-symbols-outlined text-primary-container">arrow_forward</span>
+                    <span>Aceite do código de conduta REFORGE</span>
+                </li>
+            </ul>
+            <div class="border-t border-white/10 pt-stack-md">
+                <p class="text-sm text-zinc-500 mb-1 uppercase tracking-widest font-label-bold">Adesão</p>
+                <p class="text-white"><span class="text-primary-container font-bold">Gratuita</span> nos 6 primeiros meses de operação. Após esse período: R$ 300 (taxa única).</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-stack-lg reveal">
+            <button class="cta-pulse kinetic-fire-gradient px-12 py-4 rounded-lg font-headline-md text-white hover:scale-105 transition-transform">
+                quero me candidatar à rede
+            </button>
+            <p class="font-label-bold text-xs uppercase tracking-widest text-zinc-500 mt-4">Resposta em até 5 dias úteis · processo 100% confidencial</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 11. FAQ -->
+<!-- ============================================================ -->
+<section class="py-stack-lg px-margin max-w-4xl mx-auto">
+    <div class="text-center mb-stack-lg">
+        <span class="font-label-bold text-xs uppercase tracking-widest text-primary-container reveal">PERGUNTAS DIRETAS</span>
+        <h2 class="font-headline-lg text-headline-lg text-white lowercase mt-4 reveal delay-100">
+            o que você precisa saber<br/>antes de começar.
+        </h2>
+    </div>
+
+    <div class="space-y-4">
+        <div class="faq-item glass-panel rounded-xl p-6 reveal delay-100">
+            <div class="flex justify-between items-center">
+                <h3 class="font-headline-md text-lg text-white">Quanto custa a REFORGE?</h3>
+                <span class="material-symbols-outlined faq-icon text-white text-3xl">add</span>
+            </div>
+            <div class="faq-answer">
+                <p class="text-on-surface-variant">A anamnese é gratuita. O custo das aulas varia conforme modalidade e profissional, com ticket médio entre R$ 200 e R$ 250 por sessão. Pacotes mensais (4, 8 ou 12 aulas) têm desconto progressivo. Não cobramos taxa adicional de você — apenas operamos como hub de pagamento.</p>
+            </div>
+        </div>
+        <div class="faq-item glass-panel rounded-xl p-6 reveal delay-200">
+            <div class="flex justify-between items-center">
+                <h3 class="font-headline-md text-lg text-white">E se eu não me adaptar ao profissional?</h3>
+                <span class="material-symbols-outlined faq-icon text-white text-3xl">add</span>
+            </div>
+            <div class="faq-answer">
+                <p class="text-on-surface-variant">Em 30 dias, você pode pedir troca sem custo. A curadoria continua trabalhando: nova anamnese complementar (15 minutos), novo match, novo profissional. Você não recomeça do zero — a gente já te conhece.</p>
+            </div>
+        </div>
+        <div class="faq-item glass-panel rounded-xl p-6 reveal delay-300">
+            <div class="flex justify-between items-center">
+                <h3 class="font-headline-md text-lg text-white">Como sei que o profissional é confiável?</h3>
+                <span class="material-symbols-outlined faq-icon text-white text-3xl">add</span>
+            </div>
+            <div class="faq-answer">
+                <p class="text-on-surface-variant">Triagem feita pessoalmente por Urso Castelo. Cada profissional passa por entrevista presencial, verificação de CREF/certificação, conferência de histórico, e aprovação no código de conduta REFORGE. Quem entra na sua casa foi escolhido a dedo.</p>
+            </div>
+        </div>
+        <div class="faq-item glass-panel rounded-xl p-6 reveal delay-400">
+            <div class="flex justify-between items-center">
+                <h3 class="font-headline-md text-lg text-white">Atendem fora da Zona Norte de SP?</h3>
+                <span class="material-symbols-outlined faq-icon text-white text-3xl">add</span>
+            </div>
+            <div class="faq-answer">
+                <p class="text-on-surface-variant">Hoje, não. Operamos com densidade antes de escala — isso garante logística viável e match real. Se você está fora da área, pode entrar na lista de espera. Expansão para Zona Leste e Zona Oeste prevista para 2027.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 12. CTA FINAL -->
+<!-- ============================================================ -->
+<section class="py-stack-lg px-margin">
+    <div class="max-w-container-max mx-auto kinetic-fire-gradient rounded-2xl p-12 md:p-24 relative overflow-hidden text-center">
+        <div class="absolute inset-0 opacity-10 flex items-center justify-center">
+            <span class="font-display-xl text-[20vw] leading-none select-none lowercase">reforjar</span>
+        </div>
+        <div class="relative z-10 reveal-scale">
+            <h2 class="font-display-xl text-headline-lg md:text-display-xl lowercase text-white mb-stack-md">reforjar é a única forma.</h2>
+            <p class="font-body-lg text-body-lg text-white/80 max-w-xl mx-auto mb-stack-lg">
+                Sua próxima conversa pode ser com o profissional certo.<br/>
+                30 minutos. Sem cartão. Sem compromisso.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <button class="cta-pulse bg-white text-primary-container font-headline-md px-12 py-4 rounded-xl hover:scale-105 transition-transform">
+                    quero minha anamnese gratuita
+                </button>
+                <button class="bg-transparent border-2 border-white text-white font-headline-md px-12 py-4 rounded-xl hover:bg-white/10 transition-colors">
+                    prefiro falar com urso
+                </button>
+            </div>
+            <p class="font-label-bold text-xs uppercase tracking-widest text-white/60 mt-stack-md">Resposta em 24h · vagas limitadas por região</p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-12 px-8 grid grid-cols-1 md:grid-cols-2 items-center justify-between bg-zinc-950 border-t border-zinc-800">
+    <div class="flex flex-col gap-4">
+        <div class="text-3xl font-black text-white lowercase tracking-tighter">reforge</div>
+        <p class="font-lexend lowercase text-sm font-light text-zinc-500">© 2026 reforge · são paulo · método criado por urso castelo</p>
+    </div>
+    <div class="flex flex-wrap md:justify-end gap-6 mt-8 md:mt-0">
+        <a class="font-lexend lowercase text-sm font-light text-zinc-500 hover:text-orange-500 transition-colors" href="#">instagram</a>
+        <a class="font-lexend lowercase text-sm font-light text-zinc-500 hover:text-orange-500 transition-colors" href="#">whatsapp</a>
+        <a class="font-lexend lowercase text-sm font-light text-zinc-500 hover:text-orange-500 transition-colors" href="#">termos</a>
+        <a class="font-lexend lowercase text-sm font-light text-zinc-500 hover:text-orange-500 transition-colors" href="#">privacidade</a>
+    </div>
+</footer>
+
+<script>
+(function() {
+    'use strict';
+
+    // === REVEAL ON SCROLL ===
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // === HEADER SHRINK ===
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 100) {
+            header.classList.add('header-shrink');
+        } else {
+            header.classList.remove('header-shrink');
+        }
+    }, { passive: true });
+
+    // === HERO PARALLAX ===
+    const heroImage = document.getElementById('hero-image');
+    if (heroImage) {
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroHeight = window.innerHeight;
+            if (scrolled < heroHeight) {
+                const parallaxValue = scrolled * 0.4;
+                const scaleValue = 1 + (scrolled / heroHeight) * 0.05;
+                heroImage.style.transform = `translateY(${parallaxValue}px) scale(${scaleValue})`;
+            }
+        }, { passive: true });
+    }
+
+    // === SMOOTH SCROLL ===
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === '#') return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                const offset = 80;
+                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // === MOBILE MENU ===
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+    }
+
+    // === FAQ ACCORDION ===
+    document.querySelectorAll('.faq-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+        });
+    });
+})();
+</script>
+
+</body></html>
